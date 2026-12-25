@@ -1,0 +1,524 @@
+{
+  "executionDate": "2026-10-03T12:29:42.044Z",
+  "buildVersion": "SENTINEL-X v1.3-BRANCHING-LOGIC-VALIDATED",
+  "scenariosTested": [
+    "SCENARIO_A",
+    "SCENARIO_B",
+    "SCENARIO_C",
+    "SCENARIO_D",
+    "SCENARIO_E"
+  ],
+  "rolesTested": [
+    "INSTRUCTOR",
+    "COMMANDER",
+    "LAND",
+    "AIR",
+    "CYBER"
+  ],
+  "multiplayerClients": 5,
+  "totalTests": 57,
+  "passed": 57,
+  "failed": 0,
+  "skipped": 0,
+  "validationStatus": "Current automated validation status (internal automated validation results)",
+  "results": [
+    {
+      "id": "SYNC-01",
+      "name": "All 5 roles connect simultaneously",
+      "category": "Synchronization",
+      "expected": "5 connected sockets",
+      "actual": "5 connected sockets",
+      "status": "PASS"
+    },
+    {
+      "id": "SYNC-02",
+      "name": "Synchronized scenario clock across roles",
+      "category": "Synchronization",
+      "expected": "clockDiff <= 100ms",
+      "actual": "Clock diff: 0ms",
+      "status": "PASS"
+    },
+    {
+      "id": "SYNC-03",
+      "name": "Authoritative world state identical across roles",
+      "category": "Synchronization",
+      "expected": "convoy.name matches",
+      "actual": "Convoy name: MAIN LOGISTICS CONVOY",
+      "status": "PASS"
+    },
+    {
+      "id": "SYNC-04",
+      "name": "Instructor sees 100% Ground Truth contacts",
+      "category": "Role Visibility",
+      "expected": "Instructor perceivedContacts >= 3",
+      "actual": "Instructor sees 3 contacts",
+      "status": "PASS"
+    },
+    {
+      "id": "SYNC-05",
+      "name": "Air team sees only aerial sensor detections",
+      "category": "Role Visibility",
+      "expected": "Air contacts filtered by sensor footprint",
+      "actual": "Air sees 1 contacts",
+      "status": "PASS"
+    },
+    {
+      "id": "SYNC-06",
+      "name": "Cyber team sees only electronic RF emitters",
+      "category": "Role Visibility",
+      "expected": "Cyber contacts filtered by RF emitter signatures",
+      "actual": "Cyber sees 1 contacts",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-01",
+      "name": "Exercise start initiates convoy movement",
+      "category": "Scenario A",
+      "expected": "convoy.status === \"MOVING\"",
+      "actual": "status: MOVING, speed: 35 km/h",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-02",
+      "name": "Air ISR degradation introduces +8.0s latency",
+      "category": "Scenario A",
+      "expected": "AIR_ISR === \"DELAYED\", latencyMs === 8000",
+      "actual": "AIR_ISR: DELAYED (8000ms)",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-03",
+      "name": "Air ISR failure does NOT disable COMMAND_VOICE",
+      "category": "Channel Independence",
+      "expected": "COMMAND_VOICE === \"ONLINE\"",
+      "actual": "COMMAND_VOICE: ONLINE",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-04",
+      "name": "Cyber/EW RF jamming drops cyber telemetry",
+      "category": "Scenario A",
+      "expected": "CYBER_EW_DATA === \"DROPPED\"",
+      "actual": "CYBER_EW_DATA: DROPPED",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-05",
+      "name": "Cyber data loss does NOT disable COMMAND_VOICE radio",
+      "category": "Channel Independence",
+      "expected": "COMMAND_VOICE === \"ONLINE\"",
+      "actual": "COMMAND_VOICE: ONLINE",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-06",
+      "name": "Conflicting intelligence triggers DECISION_REQUIRED prompt",
+      "category": "Scenario A",
+      "expected": "decisionRequired === true",
+      "actual": "decisionRequired: true, phase: PHASE_4_CONFLICTING",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-07",
+      "name": "Commander HOLD decision safely halts convoy",
+      "category": "Scenario A",
+      "expected": "convoy.status === \"HALTED\", speedKph === 0",
+      "actual": "status: HALTED, speed: 0",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-08",
+      "name": "Decision recorded with causal chain arbitration",
+      "category": "Causal Chain",
+      "expected": "causalChain defined with trigger, action, consequence",
+      "actual": "Trigger: Contradictory intelligence rep...",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-09",
+      "name": "Follow-up surveillance report triggers Decision 2 opportunity",
+      "category": "Multi-Decision Branching",
+      "expected": "decisionRequired === true, follow-up observation delivered",
+      "actual": "decisionRequired: true, intel: intel-007-optical-confirm",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-10",
+      "name": "Commander adapts with Decision 2 (REDIRECT_ALPHA); route diverted",
+      "category": "Multi-Decision Branching",
+      "expected": "convoy.route === \"ALTERNATE_SECTOR_F\", status === \"REROUTED\", decisions.length >= 2",
+      "actual": "route: ALTERNATE_SECTOR_F, status: REROUTED, decisions: 2",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-BRANCH-HOLD",
+      "name": "Branch HOLD_POSITION: Convoy halts, ETA increases, follow-up scan delivers, Decision 2 opens",
+      "category": "Scenario A Branch Matrix",
+      "expected": "status === \"HALTED\", speed === 0, follow-up delivered, decisionRequired === true",
+      "actual": "Status: HALTED, Speed: 0, Intel: intel-007-optical-confirm, Dec2: true",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-BRANCH-ADVANCE",
+      "name": "Branch ADVANCE_ALPHA: Convoy advances at 45 km/h, forward report delivered, Decision 2 opens",
+      "category": "Scenario A Branch Matrix",
+      "expected": "status === \"MOVING\", speed === 45, forward report delivered, decisionRequired === true",
+      "actual": "Status: MOVING, Speed: 45, Intel: intel-010-advance-progress, Dec2: true",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-BRANCH-REDIRECT",
+      "name": "Branch REDIRECT_ALPHA: Route diverts to Sector F, uncertain report delivered, Decision 2 opens",
+      "category": "Scenario A Branch Matrix",
+      "expected": "route === \"ALTERNATE_SECTOR_F\", status === \"REROUTED\", alt report delivered, decisionRequired === true",
+      "actual": "Route: ALTERNATE_SECTOR_F, Status: REROUTED, Intel: intel-008-alt-route-clear, Dec2: true",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-A-BRANCH-AIR-RECON",
+      "name": "Branch REQUEST_AIR_RECON: Falcon retasked to Sector B, targeted FLIR scan delivered, Decision 2 opens",
+      "category": "Scenario A Branch Matrix",
+      "expected": "mission === \"TARGETED_SECTOR_B\", targeted scan delivered, decisionRequired === true",
+      "actual": "Mission: TARGETED_SECTOR_B, Intel: intel-009-targeted-recon, Dec2: true",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-B-01",
+      "name": "Oracle evaluates obstruction before advance command",
+      "category": "Concurrency Arbitration",
+      "expected": "convoy.route === \"BLOCKED\"",
+      "actual": "route: BLOCKED",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-B-02",
+      "name": "Command validation blocks advance through active obstruction",
+      "category": "Command Validation",
+      "expected": "Command blocked, convoy HALTED, speed 0",
+      "actual": "status: HALTED, speed: 0 km/h",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-B-03",
+      "name": "COMMAND_BLOCKED event logged authoritatively",
+      "category": "Event Logging",
+      "expected": "COMMAND_BLOCKED event present in event log",
+      "actual": "Found event: TACTICAL REJECTION: Convoy halted. Advance co...",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-B-04",
+      "name": "Commander receives obstruction report from Lead Escort",
+      "category": "Information Flow",
+      "expected": "Roadblock intel delivered to Commander",
+      "actual": "Intel: Scout Alpha (Lead Escort) - ALERT TO COMMAND POST: Convoy canno...",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-C-01",
+      "name": "Route changes to ALTERNATE_SECTOR_F",
+      "category": "Scenario C",
+      "expected": "convoy.route === \"ALTERNATE_SECTOR_F\"",
+      "actual": "route: ALTERNATE_SECTOR_F",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-C-02",
+      "name": "Convoy status transitions to REROUTED with active movement",
+      "category": "Scenario C",
+      "expected": "status === \"REROUTED\", speedKph === 35",
+      "actual": "status: REROUTED, speed: 35 km/h",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-C-03",
+      "name": "Alternate route causal chain details recorded",
+      "category": "Causal Chain",
+      "expected": "causalChain records bypass consequence and ETA delta",
+      "actual": "Consequence: Convoy diverted onto Sector F southern bypass. MSR Sector B bypassed entirely.",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-C-04",
+      "name": "Falcon UAV Sector F sweep delivers uncertain / non-conclusive report with MEDIUM confidence",
+      "category": "Scenario C",
+      "expected": "Source is Falcon UAV, confidence is MEDIUM, no satellite references",
+      "actual": "Source: Falcon UAV (Sector F Sweep), Confidence: MEDIUM",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-D-01",
+      "name": "Falcon UAV mission switched to TARGETED_SECTOR_B",
+      "category": "Scenario D",
+      "expected": "uav.mission === \"TARGETED_SECTOR_B\", status === \"RECON_SCANNING\"",
+      "actual": "mission: TARGETED_SECTOR_B, status: RECON_SCANNING",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-D-02",
+      "name": "Air operator receives Commander radio order",
+      "category": "Radio Communications",
+      "expected": "Message delivered on COMMAND_VOICE",
+      "actual": "Message: \"AIR-01: Low-altitude recon pass over Sector B defilade required immediately.\"",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-D-03",
+      "name": "Radio acknowledgment recorded with author and timestamp",
+      "category": "Radio Communications",
+      "expected": "status === \"ACKNOWLEDGED\", acknowledgedBy === \"AIR\"",
+      "actual": "status: ACKNOWLEDGED, acknowledgedBy: AIR",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-E-01",
+      "name": "Commander can radio Cyber despite CYBER_EW_DATA severed",
+      "category": "Channel Independence",
+      "expected": "Radio message received by Cyber while data link dropped",
+      "actual": "Message received: \"CYBER-01: Report spectrum emissions status across Sector D defilade.\"",
+      "status": "PASS"
+    },
+    {
+      "id": "SCEN-E-02",
+      "name": "Restore comms restores all 4 channels to ONLINE status",
+      "category": "Scenario E",
+      "expected": "All channels ONLINE",
+      "actual": "All online: true",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-01",
+      "name": "Race: Instructor obstruction + Commander advance",
+      "category": "Race Condition",
+      "expected": "Obstruction arbitrated first; advance BLOCKED; convoy HALTED",
+      "actual": "Status: HALTED",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-02",
+      "name": "Race: Air report generated + Air channel delayed",
+      "category": "Race Condition",
+      "expected": "Channel enters DELAYED; reports queued with +8.0s latency",
+      "actual": "Status: DELAYED",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-03",
+      "name": "Race: Cyber detection + Cyber data dropped",
+      "category": "Race Condition",
+      "expected": "Channel enters DROPPED; intel delivered locally to Cyber only",
+      "actual": "Status: DROPPED",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-04",
+      "name": "Race: Commander command + route becomes blocked",
+      "category": "Race Condition",
+      "expected": "Convoy route marked BLOCKED; advance denied",
+      "actual": "Route: BLOCKED",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-05",
+      "name": "Race: Commander command + team disconnected (SENT -> QUEUED -> DELIVERED -> ACKNOWLEDGED)",
+      "category": "Race Condition",
+      "expected": "Disconnected recipient queues message; reconnect delivers; acknowledgment completes lifecycle",
+      "actual": "Queued: true, NoPhantom: true, Delivered: true, Ack: true",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-06",
+      "name": "Race: Commander command + instructor reset",
+      "category": "Race Condition",
+      "expected": "Reset returns all states to deterministic baseline",
+      "actual": "Phase: IDLE",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-07",
+      "name": "Race: Contact detected + sensor loses track",
+      "category": "Race Condition",
+      "expected": "Contact visibility transitions cleanly to TRACK_LOST with lastKnownPosition",
+      "actual": "Visibility: TRACK_LOST",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-08",
+      "name": "Race: Contact lost + contact reacquired",
+      "category": "Race Condition",
+      "expected": "Contact visibility transitions to REACQUIRED; tracking resumed",
+      "actual": "Visibility: REACQUIRED",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-09",
+      "name": "Race: Communication restore + queued delayed report",
+      "category": "Race Condition",
+      "expected": "All queued delayed reports delivered upon channel restoration",
+      "actual": "Air channel: ONLINE",
+      "status": "PASS"
+    },
+    {
+      "id": "RACE-10",
+      "name": "Race: Commander decision + instructor pause",
+      "category": "Race Condition",
+      "expected": "Exercise paused; clock stops; state preserved",
+      "actual": "Paused: true",
+      "status": "PASS"
+    },
+    {
+      "id": "ASSERT-noImpossibleMovement",
+      "name": "Assertion: noImpossibleMovement",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-routeTraversable",
+      "name": "Assertion: routeTraversable",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-noFalseDelivery",
+      "name": "Assertion: noFalseDelivery",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-noPhantomAcknowledgement",
+      "name": "Assertion: noPhantomAcknowledgement",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-channelIndependent",
+      "name": "Assertion: channelIndependent",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-sensorRange",
+      "name": "Assertion: sensorRange",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-observationBeforeReport",
+      "name": "Assertion: observationBeforeReport",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-reportDeliveryTimeValid",
+      "name": "Assertion: reportDeliveryTimeValid",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-staleInformationHandled",
+      "name": "Assertion: staleInformationHandled",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-decisionHasConsequence",
+      "name": "Assertion: decisionHasConsequence",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-worldStateMatchesEventLog",
+      "name": "Assertion: worldStateMatchesEventLog",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-aarMatchesEventLog",
+      "name": "Assertion: aarMatchesEventLog",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-commanderCannotSeeGroundTruth",
+      "name": "Assertion: commanderCannotSeeGroundTruth",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    },
+    {
+      "id": "ASSERT-noUndefinedRole",
+      "name": "Assertion: noUndefinedRole",
+      "category": "System Invariants",
+      "expected": "Valid with 0 violations",
+      "actual": "VALID (0 errors)",
+      "status": "PASS",
+      "evidence": {
+        "errors": []
+      }
+    }
+  ]
+}

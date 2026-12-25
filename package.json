@@ -1,0 +1,12 @@
+{
+  "name": "sentinel-x",
+  "version": "1.0.0",
+  "description": "SENTINEL-X — Decision-Making Under Uncertainty. SIH 2026 Prototype.",
+  "private": true,
+  "scripts": {
+    "install:all": "cd server && npm install && cd ../client && npm install",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "start": "npm run dev:server & npm run dev:client"
+  }
+}

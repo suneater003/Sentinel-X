@@ -1,0 +1,643 @@
+/* ==========================================================================
+   SENTINEL-X — MILITARY EXERCISE CONTROL & TACTICAL DECISION SYSTEM
+   Design Language: Realistic Field Command Post / Tactical Operations Room
+   ========================================================================== */
+
+:root {
+  /* Core Tactical Palette */
+  --bg-primary: #111512;
+  --bg-secondary: #191E19;
+  --bg-panel: #202720;
+  --bg-panel-header: #1b221b;
+  --bg-panel-alt: #161c16;
+  --bg-active: #293329;
+
+  --border-primary: #394339;
+  --border-muted: #2a332a;
+  --border-strong: #4f5d4f;
+  --border-highlight: #788A63;
+
+  --text-primary: #C8CEC5;
+  --text-secondary: #9da89a;
+  --text-muted: #7D877B;
+  --text-heading: #E2E8DF;
+
+  /* Functional Status Colors */
+  --olive: #788A63;
+  --olive-dim: #262e1f;
+  
+  --amber: #D1A24A;
+  --amber-dim: #3d2f14;
+  
+  --info-blue: #668695;
+  --info-blue-dim: #1a272e;
+  
+  --op-green: #6E925B;
+  --op-green-dim: #1f2c1a;
+  
+  --warning: #C89A45;
+  --warning-dim: #382a10;
+  
+  --critical: #B84C45;
+  --critical-dim: #3b1715;
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Restrained Geometry (2px - 6px) */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* Shadows - Minimal / Utilitarian */
+  --shadow-panel: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.85);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 13px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.4;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* SCROLLBAR - Compact & Utilitarian */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-primary); border-radius: var(--radius-xs); }
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* TYPOGRAPHY UTILITIES */
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.label-cap {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.heading-tactical {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-heading);
+}
+
+/* CORE LAYOUT */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content-body {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  max-width: 1750px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* TACTICAL NAVBAR / OPS HEADER */
+.tactical-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-primary);
+  padding: 0.5rem 1rem;
+  height: 48px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  color: var(--olive);
+}
+
+.brand-title {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-heading);
+}
+
+.brand-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--amber);
+  border-left: 1px solid var(--border-primary);
+  padding-left: 0.6rem;
+  letter-spacing: 0.06em;
+}
+
+.navbar-center-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.telemetry-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.telemetry-label {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.telemetry-val {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: all 0.1s ease-in-out;
+}
+
+.nav-link-btn:hover {
+  background: var(--bg-panel);
+  border-color: var(--border-primary);
+  color: var(--text-heading);
+}
+
+.nav-link-btn.active {
+  background: var(--bg-panel);
+  border-color: var(--olive);
+  color: var(--text-heading);
+}
+
+/* TACTICAL PANELS (High-Density, 2px-4px radius, no glow) */
+.tac-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+}
+
+.tac-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.75rem;
+  background: var(--bg-panel-header);
+  border-bottom: 1px solid var(--border-primary);
+  min-height: 32px;
+}
+
+.tac-panel-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-heading);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tac-panel-body {
+  padding: 0.75rem;
+  flex: 1;
+}
+
+.tac-panel-body.no-padding {
+  padding: 0;
+}
+
+/* BUTTONS — Restrained Operational Controls */
+.tac-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: background 0.1s, border-color 0.1s;
+  user-select: none;
+}
+
+.tac-btn:hover:not(:disabled) {
+  background: var(--bg-active);
+  border-color: var(--text-muted);
+  color: #fff;
+}
+
+.tac-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tac-btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+}
+
+.tac-btn-lg {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.85rem;
+}
+
+.tac-btn-primary {
+  background: var(--olive);
+  border-color: #8fa576;
+  color: #111512;
+  font-weight: 800;
+}
+
+.tac-btn-primary:hover:not(:disabled) {
+  background: #8aa073;
+  border-color: #a0b688;
+  color: #0b0e0c;
+}
+
+.tac-btn-amber {
+  background: var(--amber);
+  border-color: #e2b45f;
+  color: #111512;
+  font-weight: 800;
+}
+
+.tac-btn-amber:hover:not(:disabled) {
+  background: #e2b45f;
+  border-color: #f0c575;
+  color: #0b0e0c;
+}
+
+.tac-btn-danger {
+  background: var(--critical);
+  border-color: #cc5a53;
+  color: #fff;
+}
+
+.tac-btn-danger:hover:not(:disabled) {
+  background: #cc5a53;
+  border-color: #e06d66;
+}
+
+.tac-btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+}
+
+.tac-btn-outline:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text-heading);
+}
+
+/* BADGES & STATUS TAGS (Square/Restrained, not pill) */
+.tac-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tac-badge-online {
+  background: var(--op-green-dim);
+  border-color: var(--op-green);
+  color: #9cd484;
+}
+
+.tac-badge-delayed {
+  background: var(--warning-dim);
+  border-color: var(--warning);
+  color: #f0be65;
+}
+
+.tac-badge-offline {
+  background: var(--critical-dim);
+  border-color: var(--critical);
+  color: #f28b85;
+}
+
+.tac-badge-amber {
+  background: var(--amber-dim);
+  border-color: var(--amber);
+  color: #f0be65;
+}
+
+.tac-badge-info {
+  background: var(--info-blue-dim);
+  border-color: var(--info-blue);
+  color: #a4c8db;
+}
+
+.tac-badge-live {
+  background: var(--op-green-dim);
+  border-color: var(--op-green);
+  color: #9cd484;
+}
+
+.tac-badge-live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--op-green);
+  display: inline-block;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* STRUCTURED WARNINGS / BANNERS */
+.tac-alert-conflict {
+  background: #251817;
+  border: 1px solid var(--critical);
+  border-left: 4px solid var(--critical);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.tac-alert-warning {
+  background: #241e15;
+  border: 1px solid var(--warning);
+  border-left: 4px solid var(--warning);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+/* TACTICAL MAP CONTAINER */
+.tactical-map-viewport {
+  position: relative;
+  background: #0d120e;
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xs);
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* INTEL REPORT CARDS */
+.intel-item {
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-primary);
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.1s;
+}
+
+.intel-item.conflict {
+  border-color: var(--critical);
+  border-left: 3px solid var(--critical);
+  background: #1e1615;
+}
+
+.intel-item.flash {
+  border-color: var(--warning);
+  border-left: 3px solid var(--warning);
+}
+
+.intel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.intel-source {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.intel-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.intel-body {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+/* EVENT LOG ITEMS */
+.event-log-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.event-log-row:last-child {
+  border-bottom: none;
+}
+
+.event-time {
+  color: var(--text-muted);
+  min-width: 44px;
+}
+
+.event-source {
+  font-weight: 700;
+  color: var(--text-secondary);
+  min-width: 70px;
+}
+
+.event-desc {
+  flex: 1;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+}
+
+/* MODAL STYLES (Restrained, Tactical Forensic Inspector) */
+.tac-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 12, 9, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.tac-modal-window {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  max-width: 980px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-overlay);
+}
+
+.tac-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--bg-panel-header);
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.tac-modal-body {
+  padding: 1rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tac-modal-footer {
+  padding: 0.75rem 1rem;
+  background: var(--bg-panel-header);
+  border-top: 1px solid var(--border-primary);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* FORM ELEMENTS */
+.tac-input, .tac-select, .tac-textarea {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xs);
+  padding: 0.5rem 0.75rem;
+  color: var(--text-heading);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.tac-input:focus, .tac-select:focus, .tac-textarea:focus {
+  border-color: var(--olive);
+}
+
+.tac-textarea {
+  resize: vertical;
+  min-height: 70px;
+  font-family: var(--font-sans);
+}
+
+/* REPLAY COMPARISON GRID */
+.replay-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .replay-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
